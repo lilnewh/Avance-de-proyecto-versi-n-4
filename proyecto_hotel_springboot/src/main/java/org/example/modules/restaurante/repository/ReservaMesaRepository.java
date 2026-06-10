@@ -1,0 +1,1 @@
+package org.example.modules.restaurante.repository; import org.example.modules.restaurante.entity.ReservaMesa; import org.springframework.data.jpa.repository.JpaRepository; import java.util.List; public interface ReservaMesaRepository extends JpaRepository<ReservaMesa,Long>{ List<ReservaMesa> findByClienteEmail(String email); }

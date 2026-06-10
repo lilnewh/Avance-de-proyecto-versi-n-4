@@ -1,0 +1,1 @@
+package org.example.modules.restaurante.repository; import org.example.modules.restaurante.entity.MenuDia; import org.springframework.data.jpa.repository.JpaRepository; import java.time.LocalDate; import java.util.List; public interface MenuDiaRepository extends JpaRepository<MenuDia,Long>{ List<MenuDia> findByFechaMenu(LocalDate fechaMenu); }

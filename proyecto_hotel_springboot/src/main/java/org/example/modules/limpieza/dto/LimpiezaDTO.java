@@ -1,0 +1,1 @@
+package org.example.modules.limpieza.dto; import java.time.LocalDateTime; public record LimpiezaDTO(Long id, Long habitacionId, Long empleadoAsignadoId, LocalDateTime fechaAsignacion, LocalDateTime horaInicio, LocalDateTime horaFinalizacion, String estado, String observaciones, String incidencias) {}

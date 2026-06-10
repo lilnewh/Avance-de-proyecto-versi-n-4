@@ -1,0 +1,1 @@
+package org.example.modules.reserva.dto; import java.time.LocalDateTime; public record ReservaDTO(Long id, Long clienteId, Long habitacionId, LocalDateTime fechaEntrada, LocalDateTime fechaSalida, Integer cantidadPersonas, LocalDateTime fechaCreacion, String estado, String observaciones, Double costoTotal) {}

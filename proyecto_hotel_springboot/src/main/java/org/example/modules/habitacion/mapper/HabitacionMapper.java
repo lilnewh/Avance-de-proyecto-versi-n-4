@@ -1,0 +1,3 @@
+package org.example.modules.habitacion.mapper;
+import org.example.modules.habitacion.dto.HabitacionDTO; import org.example.modules.habitacion.entity.Habitacion;
+public class HabitacionMapper { public static HabitacionDTO toDto(Habitacion e){ return new HabitacionDTO(e.getId(),e.getNumero(),e.getPiso(),e.getCapacidad(),e.getCapacidadMaxima(),e.getPrecioNoche(),e.getDescripcion(),e.getDisponible(),e.getOcupada(),e.getPersonasOcupando(),e.getEstado(),e.getFechaEntradaActual(),e.getFechaSalidaActual(),e.getDisponibleDesde(),e.getTiempoLimpiezaMinutos(),e.getTiempoRevisionMinutos(),e.getObservaciones(),e.getTipoHabitacion()!=null?e.getTipoHabitacion().getId():null,e.getUsuario()!=null?e.getUsuario().getId():null); } }

@@ -1,0 +1,1 @@
+package org.example.modules.reporte.dto; public record ReporteDTO(long habitacionesOcupadas,long habitacionesDisponibles,long reservasActivas,long reservasPendientes,long limpiezasPendientes,long incidentesSeguridad,long pedidosPendientes) {}

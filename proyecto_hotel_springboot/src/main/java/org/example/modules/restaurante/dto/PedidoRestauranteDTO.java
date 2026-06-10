@@ -1,0 +1,1 @@
+package org.example.modules.restaurante.dto; import java.time.LocalDateTime; public record PedidoRestauranteDTO(Long id, Long habitacionId, Long clienteId, String productosSolicitados, Integer cantidad, LocalDateTime fechaHora, Double total, String estado) {}

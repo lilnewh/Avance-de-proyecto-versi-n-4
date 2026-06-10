@@ -1,0 +1,1 @@
+package org.example.modules.restaurante.dto; import java.time.LocalDate; public record MenuDiaDTO(Long id,String nombrePlato,String tipoComida,String descripcion,Double precio,String estado,LocalDate fechaMenu){}

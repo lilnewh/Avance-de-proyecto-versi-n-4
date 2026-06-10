@@ -1,0 +1,1 @@
+package org.example.modules.usuario.repository; import org.example.modules.usuario.entity.Usuario; import org.springframework.data.jpa.repository.JpaRepository; import java.util.*; public interface UsuarioRepository extends JpaRepository<Usuario,Long>{ Optional<Usuario> findByEmail(String email); }

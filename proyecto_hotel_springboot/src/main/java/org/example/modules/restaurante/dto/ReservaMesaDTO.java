@@ -1,0 +1,1 @@
+package org.example.modules.restaurante.dto; import java.time.*; public record ReservaMesaDTO(Long id,Long clienteId,String tipoComida,LocalDate fechaReserva,LocalTime horaReserva,Integer numeroPersonas,String observaciones,String estado){}

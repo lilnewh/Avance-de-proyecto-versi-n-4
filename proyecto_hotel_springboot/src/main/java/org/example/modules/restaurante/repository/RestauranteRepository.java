@@ -1,0 +1,1 @@
+package org.example.modules.restaurante.repository; import org.example.modules.restaurante.entity.PedidoRestaurante; import org.springframework.data.jpa.repository.JpaRepository; public interface RestauranteRepository extends JpaRepository<PedidoRestaurante,Long>{ long countByEstado(String estado); }

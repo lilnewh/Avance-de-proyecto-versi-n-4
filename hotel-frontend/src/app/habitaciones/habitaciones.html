@@ -1,0 +1,70 @@
+<section class="panel-card">
+  <div class="section-head">
+    <div>
+      <h1 class="sub-h1">Habitaciones</h1>
+      <p>Control según rol: admin administra todo, recepción actualiza ocupación y usuario agenda.</p>
+    </div>
+    <span class="badge-rol">{{ authService.obtenerRol().replace('ROLE_', '') }}</span>
+  </div>
+
+  <div class="alert success" *ngIf="mensaje">{{ mensaje }}</div>
+  <div class="alert danger" *ngIf="error">{{ error }}</div>
+
+  <form *ngIf="authService.esAdmin()" (ngSubmit)="guardar()" class="admin-form">
+    <input type="text" placeholder="Número" [(ngModel)]="habitacion.numero" name="numero" required>
+    <input type="number" placeholder="Piso" [(ngModel)]="habitacion.piso" name="piso" min="1">
+    <input type="number" placeholder="Capacidad" [(ngModel)]="habitacion.capacidad" name="capacidad" min="1">
+    <input type="number" placeholder="Tipo habitación ID" [(ngModel)]="habitacion.tipoHabitacionId"
+      name="tipoHabitacionId">
+    <input type="number" placeholder="Usuario ID" [(ngModel)]="habitacion.usuarioId" name="usuarioId">
+    <input type="number" placeholder="Personas ocupando" [(ngModel)]="habitacion.personasOcupando"
+      name="personasOcupando" min="0">
+    <select [(ngModel)]="habitacion.disponible" name="disponible">
+      <option [ngValue]="true">Disponible</option>
+      <option [ngValue]="false">No disponible</option>
+    </select>
+    <select [(ngModel)]="habitacion.ocupada" name="ocupada">
+      <option [ngValue]="false">Libre</option>
+      <option [ngValue]="true">Ocupada</option>
+    </select>
+    <button type="submit">{{ editando ? 'Actualizar habitación' : 'Crear habitación' }}</button>
+    <button type="button" (click)="limpiar()">Limpiar</button>
+  </form>
+
+  <div class="room-grid">
+    <article class="room-card" *ngFor="let h of habitaciones" [class.busy]="h.ocupada || !h.disponible">
+      <div class="room-top">
+        <div><span class="room-number">Hab. {{ h.numero }}</span><small>Piso {{ h.piso }}</small></div>
+        <span class="status" [class.ok]="h.disponible && !h.ocupada">{{ h.disponible && !h.ocupada ? 'Disponible' :
+          'Ocupada' }}</span>
+      </div>
+      <div class="room-info">
+        <span>Capacidad: {{ h.capacidad }}</span>
+        <span>Personas: {{ h.personasOcupando || 0 }}</span>
+        <span *ngIf="h.tipoHabitacionId">Tipo ID: {{ h.tipoHabitacionId }}</span>
+        <span *ngIf="h.usuarioId">Usuario ID: {{ h.usuarioId }}</span>
+      </div>
+
+      <div class="card-actions" *ngIf="authService.esAdmin()">
+        <button type="button" (click)="editar(h)">Editar todo</button>
+        <button type="button" class="danger-btn" (click)="eliminar(h.id)">Eliminar</button>
+      </div>
+
+      <div class="inline-edit" *ngIf="authService.esRecepcionista()">
+        <select [(ngModel)]="h.ocupada" [name]="'ocupada' + h.id">
+          <option [ngValue]="false">Libre</option>
+          <option [ngValue]="true">Ocupada</option>
+        </select>
+        <input type="number" min="1" [max]="h.capacidad ?? null" [(ngModel)]="h.personasOcupando"
+          [name]="'agenda' + h.id" placeholder="Personas">
+        <button type="button" (click)="guardarRecepcion(h)">Actualizar estado</button>
+      </div>
+
+      <div class="inline-edit" *ngIf="authService.esUsuario()">
+        <input type="number" min="0" [max]="h.capacidad ?? null" [(ngModel)]="h.personasOcupando"
+          [name]="'personas' + h.id" placeholder="Personas">
+        <button type="button" [disabled]="!h.disponible || h.ocupada" (click)="agendar(h)">Agendar</button>
+      </div>
+    </article>
+  </div>
+</section>

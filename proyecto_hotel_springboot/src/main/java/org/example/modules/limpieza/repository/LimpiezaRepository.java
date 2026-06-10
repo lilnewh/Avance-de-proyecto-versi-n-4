@@ -1,0 +1,1 @@
+package org.example.modules.limpieza.repository; import org.example.modules.limpieza.entity.TareaLimpieza; import org.springframework.data.jpa.repository.JpaRepository; import java.util.List; public interface LimpiezaRepository extends JpaRepository<TareaLimpieza,Long>{ long countByEstado(String estado); List<TareaLimpieza> findByEmpleadoAsignadoEmail(String email); }

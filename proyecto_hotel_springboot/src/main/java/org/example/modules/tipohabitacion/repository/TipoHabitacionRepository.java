@@ -1,0 +1,1 @@
+package org.example.modules.tipohabitacion.repository; import org.example.modules.tipohabitacion.entity.TipoHabitacion; import org.springframework.data.jpa.repository.JpaRepository; public interface TipoHabitacionRepository extends JpaRepository<TipoHabitacion,Long>{}

@@ -1,0 +1,40 @@
+<h1 class="sub-h1">Gestión de Tipos de Habitación</h1>
+
+<form (ngSubmit)="guardar()">
+    <input type="text" placeholder="Nombre" [(ngModel)]="tipoHabitacion.nombre" name="nombre">
+
+    <input type="text" placeholder="Descripción" [(ngModel)]="tipoHabitacion.descripcion" name="descripcion">
+
+    <input type="number" placeholder="Precio por noche" [(ngModel)]="tipoHabitacion.precioNoche" name="precioNoche">
+
+    <button type="submit">
+        {{ editando ? 'Actualizar' : 'Guardar' }}
+    </button>
+
+    <button type="button" (click)="limpiar()">Limpiar</button>
+</form>
+
+<table>
+    <thead>
+        <tr>
+            <th>ID</th>
+            <th>Nombre</th>
+            <th>Descripción</th>
+            <th>Precio noche</th>
+            <th>Acciones</th>
+        </tr>
+    </thead>
+
+    <tbody>
+        <tr *ngFor="let tipo of tiposHabitacion">
+            <td>{{ tipo.id }}</td>
+            <td>{{ tipo.nombre }}</td>
+            <td>{{ tipo.descripcion }}</td>
+            <td>{{ tipo.precioNoche }}</td>
+            <td>
+                <button type="button" (click)="editar(tipo)">Editar</button>
+                <button type="button" (click)="eliminar(tipo.id)">Eliminar</button>
+            </td>
+        </tr>
+    </tbody>
+</table>

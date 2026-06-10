@@ -1,0 +1,1 @@
+package org.example.modules.seguridad.dto; import java.time.LocalDateTime; public record SeguridadDTO(Long id,Long habitacionId,Long empleadoAsignadoId,String cargo,String zonaAsignada,LocalDateTime fecha,LocalDateTime horaEntrada,LocalDateTime horaSalida,String estado,String observaciones,String incidentesReportados){}

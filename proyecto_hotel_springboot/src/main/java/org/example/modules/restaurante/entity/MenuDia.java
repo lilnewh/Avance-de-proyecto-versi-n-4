@@ -1,0 +1,6 @@
+package org.example.modules.restaurante.entity;
+import jakarta.persistence.*; import org.example.common.AuditableEntity; import java.time.LocalDate;
+@Entity @Table(name="menus_dia") public class MenuDia extends AuditableEntity{
+ @Id @GeneratedValue(strategy=GenerationType.IDENTITY) private Long id; @Column(nullable=false) private String nombrePlato; @Column(nullable=false) private String tipoComida; @Column(length=1500) private String descripcion; @Column(nullable=false) private Double precio; private String estado="DISPONIBLE"; @Column(nullable=false) private LocalDate fechaMenu;
+ public Long getId(){return id;} public void setId(Long id){this.id=id;} public String getNombrePlato(){return nombrePlato;} public void setNombrePlato(String nombrePlato){this.nombrePlato=nombrePlato;} public String getTipoComida(){return tipoComida;} public void setTipoComida(String tipoComida){this.tipoComida=tipoComida;} public String getDescripcion(){return descripcion;} public void setDescripcion(String descripcion){this.descripcion=descripcion;} public Double getPrecio(){return precio;} public void setPrecio(Double precio){this.precio=precio;} public String getEstado(){return estado;} public void setEstado(String estado){this.estado=estado;} public LocalDate getFechaMenu(){return fechaMenu;} public void setFechaMenu(LocalDate fechaMenu){this.fechaMenu=fechaMenu;}
+}

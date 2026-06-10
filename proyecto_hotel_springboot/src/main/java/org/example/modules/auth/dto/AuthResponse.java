@@ -1,0 +1,1 @@
+package org.example.modules.auth.dto; public record AuthResponse(String token,String tipo,Long id,String nombre,String email,String rol){ public AuthResponse(String token,Long id,String nombre,String email,String rol){this(token,"Bearer",id,nombre,email,rol);} }

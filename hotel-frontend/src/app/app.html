@@ -1,0 +1,26 @@
+<header class="hero" *ngIf="authService.estaLogueado()">
+  <nav class="nav-hotel">
+    <div class="logo">HOTEL LUXURY</div>
+    <div class="menu">
+      <div class="menu-item"><button type="button">Servicios</button><div class="submenu">
+        <button *ngIf="authService.esAdmin() || authService.esRecepcionista() || authService.esUsuario()" routerLink="/reservas">Reservas</button>
+        <button *ngIf="authService.esAdmin() || authService.esLimpieza() || authService.esUsuario()" routerLink="/limpieza">Limpieza</button>
+        <button *ngIf="authService.esAdmin() || authService.esSeguridad()" routerLink="/seguridad">Seguridad</button>
+        <button *ngIf="authService.esAdmin() || authService.esRestaurante() || authService.esUsuario()" routerLink="/restaurante">Restaurante</button>
+      </div></div>
+      <div class="menu-item"><button type="button">Hotel</button><div class="submenu">
+        <button routerLink="/habitaciones">Habitaciones</button>
+        <button *ngIf="authService.esAdmin() || authService.esRecepcionista() || authService.esUsuario()" routerLink="/reservas">Reservas</button>
+        <button routerLink="/tipo-habitacion">Tipos de habitación</button>
+        <button *ngIf="authService.esAdmin() || authService.esRecepcionista()" routerLink="/reportes">Reportes</button>
+      </div></div>
+      <div class="menu-item"><button type="button">Usuarios</button><div class="submenu">
+        <button *ngIf="authService.esAdmin()" routerLink="/usuarios">Administrar usuarios</button>
+        <button disabled>{{ authService.obtenerNombre() || 'Mi cuenta' }}</button>
+      </div></div>
+      <button type="button" (click)="cerrarSesion()">Salir</button>
+    </div>
+  </nav>
+  <div class="hero-content"><span class="badge-rol">{{ authService.obtenerRol().replace('ROLE_', '') }}</span><h1>Sistema de Gestión Hotelera</h1><p>Panel adaptado para administración, recepción, clientes, limpieza, seguridad y restaurante.</p></div>
+</header>
+<main [class.contenido]="authService.estaLogueado()"><router-outlet></router-outlet></main>

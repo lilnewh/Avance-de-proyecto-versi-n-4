@@ -1,0 +1,52 @@
+<section class="panel-card">
+  <div class="section-head"><div><h1 class="sub-h1">{{ titulo }}</h1><p>Gestión operativa del hotel según permisos del rol.</p></div><span class="badge-rol">{{ auth.obtenerRol().replace('ROLE_', '') }}</span></div>
+  <div class="alert success" *ngIf="mensaje">{{ mensaje }}</div><div class="alert danger" *ngIf="error">{{ error }}</div>
+  <div class="tabs" *ngIf="modulo==='restaurante'">
+    <button type="button" (click)="cambiarVistaRestaurante('reservas-mesa')">Reservas de mesa</button>
+    <button type="button" (click)="cambiarVistaRestaurante('pedidos-habitacion')">Servicio a la habitación</button>
+    <button type="button" (click)="cambiarVistaRestaurante('menus')">Menú del día</button>
+  </div>
+  <button type="button" *ngIf="modulo !== 'reportes'" (click)="abrirModal()">Nuevo registro</button>
+  <div class="table-wrap"><table><thead><tr><th>ID</th><th>Estado</th><th>Detalle</th><th *ngIf="modulo !== 'reportes'">Acciones</th></tr></thead><tbody>
+    <tr *ngFor="let it of items"><td>{{ it.id || '-' }}</td><td>{{ it.estado || '-' }}</td><td><pre>{{ it | json }}</pre></td><td *ngIf="modulo !== 'reportes'">
+      <button type="button" (click)="abrirModal(it)">Editar</button>
+      <button type="button" *ngIf="modulo==='reservas'" (click)="accion(it,'confirmar')">Confirmar</button>
+      <button type="button" *ngIf="modulo==='reservas'" (click)="accion(it,'check-in')">Check-in</button>
+      <button type="button" *ngIf="modulo==='reservas'" (click)="accion(it,'check-out')">Check-out</button>
+      <button type="button" *ngIf="modulo==='limpieza'" (click)="accion(it,'iniciar')">Iniciar</button>
+      <button type="button" *ngIf="modulo==='limpieza'" (click)="accion(it,'finalizar')">Finalizar</button>
+      <button type="button" *ngIf="modulo==='seguridad'" (click)="accion(it,'iniciar')">Iniciar turno</button>
+      <button type="button" *ngIf="modulo==='seguridad'" (click)="accion(it,'finalizar')">Finalizar turno</button>
+      <button type="button" *ngIf="modulo==='seguridad'" (click)="accion(it,'aprobar')">Aprobar revisión</button>
+    </td></tr>
+  </tbody></table></div>
+  <div class="modal-backdrop" *ngIf="modalAbierto"><div class="modal-card"><h2>{{ item.id ? 'Editar' : 'Crear' }} {{ titulo }}</h2>
+    <form (ngSubmit)="guardar()" class="admin-form">
+      <input *ngIf="item.habitacionId !== undefined" type="number" placeholder="Habitación ID" [(ngModel)]="item.habitacionId" name="habitacionId">
+      <input *ngIf="item.clienteId !== undefined" type="number" placeholder="Cliente ID" [(ngModel)]="item.clienteId" name="clienteId">
+      <input *ngIf="item.empleadoAsignadoId !== undefined" type="number" placeholder="Empleado ID" [(ngModel)]="item.empleadoAsignadoId" name="empleadoAsignadoId">
+      <input *ngIf="item.nombrePlato !== undefined" type="text" placeholder="Nombre del plato" [(ngModel)]="item.nombrePlato" name="nombrePlato">
+      <select *ngIf="item.tipoComida !== undefined" [(ngModel)]="item.tipoComida" name="tipoComida"><option>DESAYUNO</option><option>ALMUERZO</option><option>MERIENDA</option></select>
+      <input *ngIf="item.fechaReserva !== undefined" type="date" [(ngModel)]="item.fechaReserva" name="fechaReserva">
+      <input *ngIf="item.horaReserva !== undefined" type="time" [(ngModel)]="item.horaReserva" name="horaReserva">
+      <input *ngIf="item.fechaMenu !== undefined" type="date" [(ngModel)]="item.fechaMenu" name="fechaMenu">
+      <input *ngIf="item.horaEntrada !== undefined" type="datetime-local" [(ngModel)]="item.horaEntrada" name="horaEntrada">
+      <input *ngIf="item.horaSalida !== undefined" type="datetime-local" [(ngModel)]="item.horaSalida" name="horaSalida">
+      <input *ngIf="item.fechaEntrada !== undefined" type="datetime-local" [(ngModel)]="item.fechaEntrada" name="fechaEntrada">
+      <input *ngIf="item.fechaSalida !== undefined" type="datetime-local" [(ngModel)]="item.fechaSalida" name="fechaSalida">
+      <input *ngIf="item.numeroPersonas !== undefined" type="number" placeholder="Número de personas" [(ngModel)]="item.numeroPersonas" name="numeroPersonas">
+      <input *ngIf="item.cantidadPersonas !== undefined" type="number" placeholder="Cantidad de personas" [(ngModel)]="item.cantidadPersonas" name="cantidadPersonas">
+      <input *ngIf="item.precio !== undefined" type="number" placeholder="Precio" [(ngModel)]="item.precio" name="precio">
+      <input *ngIf="item.total !== undefined" type="number" placeholder="Total" [(ngModel)]="item.total" name="total">
+      <input *ngIf="item.cargo !== undefined" type="text" placeholder="Cargo" [(ngModel)]="item.cargo" name="cargo">
+      <select *ngIf="item.zonaAsignada !== undefined" [(ngModel)]="item.zonaAsignada" name="zonaAsignada"><option>Cuarto de control</option><option>Entrada</option><option>Parqueadero</option><option>Planta baja</option><option>Primer piso</option><option>Segundo piso</option><option>Tercer piso</option><option>Cuarto piso</option></select>
+      <select [(ngModel)]="item.estado" name="estado"><option>PENDIENTE</option><option>EN_CURSO</option><option>FINALIZADO</option><option>CONFIRMADA</option><option>ACTIVA</option><option>FINALIZADA</option><option>EN_PROCESO</option><option>APROBADO</option><option>ENTREGADO</option><option>CANCELADA</option><option>DISPONIBLE</option><option>NO_DISPONIBLE</option></select>
+      <textarea *ngIf="item.descripcion !== undefined" placeholder="Descripción" [(ngModel)]="item.descripcion" name="descripcion"></textarea>
+      <textarea *ngIf="item.productosSolicitados !== undefined" placeholder="Productos solicitados" [(ngModel)]="item.productosSolicitados" name="productosSolicitados"></textarea>
+      <textarea placeholder="Observaciones" [(ngModel)]="item.observaciones" name="observaciones"></textarea>
+      <textarea *ngIf="item.incidencias !== undefined" placeholder="Incidencias" [(ngModel)]="item.incidencias" name="incidencias"></textarea>
+      <textarea *ngIf="item.incidentesReportados !== undefined" placeholder="Incidentes reportados" [(ngModel)]="item.incidentesReportados" name="incidentesReportados"></textarea>
+      <button type="button" (click)="cerrarModal()">Cancelar</button><button type="submit">Guardar</button>
+    </form>
+  </div></div>
+</section>
